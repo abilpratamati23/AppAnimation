@@ -1,98 +1,141 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import React, { useState } from 'react';
+import { Button, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { SwipeableCard } from '../../components/SwipeableCard';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+const DUMMY_PROFILES = [
+    {
+        id: '1',
+        name: 'Budi',
+        age: 25,
+        bio: 'Suka makan nasi goreng dan nongkrong di warkop 🍛',
+        image: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=687&q=80',
+    },
+    {
+        id: '2',
+        name: 'Siti',
+        age: 23,
+        bio: 'Hobi traveling ke Bali dan pantai 🏖️',
+        image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-1.2.1&auto=format&fit=crop&w=688&q=80',
+    },
+    {
+        id: '3',
+        name: 'Agus',
+        age: 28,
+        bio: 'Programmer handal, cari jodoh sesama dev 💻',
+        image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-1.2.1&auto=format&fit=crop&w=687&q=80',
+    },
+    {
+        id: '4',
+        name: 'Dewi',
+        age: 22,
+        bio: 'Mahasiswi seni, suka melukis senja 🎨',
+        image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-1.2.1&auto=format&fit=crop&w=1470&q=80',
+    },
+    {
+        id: '5',
+        name: 'Eko',
+        age: 26,
+        bio: 'Fotografer alam bebas 📸',
+        image: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?ixlib=rb-1.2.1&auto=format&fit=crop&w=1331&q=80',
+    },
+    {
+        id: '6',
+        name: 'Rina',
+        age: 24,
+        bio: 'Pecinta kucing dan kopi susu 🐱',
+        image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-1.2.1&auto=format&fit=crop&w=764&q=80',
+    },
+];
 
 export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    const [profiles, setProfiles] = useState(DUMMY_PROFILES);
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
-  );
+    const onSwipeLeft = (profile) => {
+        console.log('Swiped LEFT (Nope):', profile.name);
+        removeTopCard();
+    };
+
+    const onSwipeRight = (profile) => {
+        console.log('Swiped RIGHT (Like):', profile.name);
+        removeTopCard();
+    };
+
+    const removeTopCard = () => {
+        setProfiles((current) => {
+            const newProfiles = [...current];
+            newProfiles.shift();
+            return newProfiles;
+        });
+    };
+
+    return (
+        <GestureHandlerRootView style={styles.container}>
+            <View style={styles.header}>
+                <Text style={styles.title}>🔥 Tynder</Text>
+                <TouchableOpacity onPress={() => console.log('Settings Pressed')}>
+                    <Ionicons name="settings-outline" size={28} color="#FF4500" />
+                </TouchableOpacity>
+            </View>
+            <View style={styles.cardsContainer}>
+                {profiles.map((profile, index) => {
+                    // We only want the TOP card to be interactable.
+                    // The top card is the one at index 0 of our state array.
+                    const isTop = index === 0;
+                    return (
+                        <SwipeableCard
+                            key={profile.id}
+                            profile={profile}
+                            onSwipeLeft={() => onSwipeLeft(profile)}
+                            onSwipeRight={() => onSwipeRight(profile)}
+                            isTop={isTop}
+                        />
+                    );
+                }).reverse()}
+                {profiles.length === 0 && (
+                    <View style={styles.noMoreCards}>
+                        <Text style={styles.noMoreText}>No more profiles!</Text>
+                        <Button title="Reset" onPress={() => setProfiles(DUMMY_PROFILES)} color="#FF4500" />
+                    </View>
+                )}
+            </View>
+        </GestureHandlerRootView>
+    );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
+    container: {
+        flex: 1,
+        backgroundColor: '#FFF0D4', // very light orange
+    },
+    header: {
+        height: 100,
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'flex-end',
+        paddingBottom: 15,
+        paddingHorizontal: 20,
+    },
+    title: {
+        fontSize: 28,
+        fontWeight: '800',
+        color: '#FF4500',
+    },
+    cardsContainer: {
+        flex: 1,
+        alignItems: 'center', // Center horizontally
+        justifyContent: 'center', // Center vertically
+        // We need relative positioning context for absolute cards
+        position: 'relative',
+    },
+    noMoreCards: {
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    noMoreText: {
+        fontSize: 20,
+        color: '#333',
+        marginBottom: 20,
+    }
 });
